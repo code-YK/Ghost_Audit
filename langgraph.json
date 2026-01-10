@@ -1,13 +1,18 @@
 {
   "version": "1.0",
   "graphs": {
-    "audit_app": {
-      "path": "backend/app/agentic/graph/audit_graph.py",
-      "entrypoint": "audit_app",
-      "description": "Autonomous multi-agent security audit graph for codebases and APIs"
-    }
+    "audit_app": "backend/app/agentic/graph/audit_graph.py:audit_app"
   },
   "env": {
     "PYTHONPATH": "backend"
-  }
+  },
+  "dependencies": [
+    "langgraph",
+    "langchain",
+    "langchain-core",
+    "langchain-groq",
+    "pydantic",
+    "gitpython",
+    "requests"
+  ]
 }
