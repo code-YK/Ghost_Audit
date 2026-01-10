@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "graphs": {
+    "audit_app": {
+      "path": "backend/app/agentic/graph/audit_graph.py",
+      "entrypoint": "audit_app",
+      "description": "Autonomous multi-agent security audit graph for codebases and APIs"
+    }
+  },
+  "env": {
+    "PYTHONPATH": "backend"
+  }
+}
