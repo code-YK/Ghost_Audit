@@ -158,7 +158,7 @@ Ghost_Audit uses a **supervised multi-agent graph architecture** powered by Lang
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/Ghost_Audit.git
+git clone https://github.com/code-YK/Ghost_Audit
 cd Ghost_Audit
 
 # Create virtual environment
@@ -186,8 +186,8 @@ Edit `.env` file with your settings:
 
 ```env
 # LLM Configuration
-GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=llama-3.3-70b-versatile
+GOOGLE_API_KEY=your_key
+GEMINI_MOODEL=
 
 # LangSmith Tracing (Optional)
 LANGCHAIN_TRACING_V2=true
@@ -206,29 +206,85 @@ ATTACK_TIMEOUT_SECONDS=10
 
 ## 🎮 Usage
 
-### **Run Security Audit**
+### **CLI Commands**
+
+Ghost_Audit provides two modes of operation:
+
+#### **1. Summary-Only Mode (Recommended)**
+Generates human-readable security summary without code modifications:
 
 ```bash
-# Set Python path
-export PYTHONPATH=backend  # Linux/Mac
-$env:PYTHONPATH="backend"  # Windows
-
-# Run integration test
-pytest backend/tests/test_audit_graph.py -m integration -s
+python run_summary.py <repo_name>
 ```
+
+#### **2. Gemini CLI Mode**
+Use the Gemini CLI interface:
+
+```bash
+gemini
+```
+
+**Features:**
+- ✅ Full security audit (static + dynamic)
+- ✅ Human-readable security summary
+- ✅ NO code fixes or modifications
+- ✅ LLM used only as report generator
+- ✅ Outputs JSON report + text summary
+
+**Output:**
+- `reports/audit_report_TIMESTAMP.json` - Complete vulnerability data
+- `reports/security_summary_TIMESTAMP.txt` - Human-readable summary
+
+### **Run Audit with Code Fixes**
+
+```bash
+python run_audit_with_fixes.py <repo_url>
+
+# Example
+python run_audit_with_fixes.py https://github.com/user/repo
+```
+
+**Features:**
+- Full security audit (static + dynamic)
+- Gemini API generates code fix suggestions
+- Outputs JSON report + code fixes
+
+### **Run Summary-Only Mode (Recommended)**
+
+```bash
+# Generate human-readable security summary only
+python run_summary.py <repo_url>
+
+# Example
+python run_summary.py https://github.com/user/repo
+```
+
+**What it does:**
+- ✅ Runs full security audit (static + dynamic)
+- ✅ Generates human-readable security summary
+- ✅ NO code fixes or file modifications
+- ✅ LLM used only as report generator (no file access)
+- ✅ Outputs JSON report + plain text summary
 
 ### **Programmatic Usage**
 
 ```python
-from app.agentic.graph.audit_graph import audit_app
+from app.agentic.graph.audit_graph import audit_app, summary_app
 from app.services.github import GitHubService
 
 # Clone repository
 github = GitHubService(repo_url="https://github.com/user/repo")
 repo_path = github.clone()
 
-# Run audit
+# Option 1: Run audit with code fixes
 result = audit_app.invoke({
+    "repo_url": "https://github.com/user/repo",
+    "repo_path": repo_path,
+    "api_base_url": "http://localhost:8000",  # Optional
+})
+
+# Option 2: Run summary-only mode (no code fixes)
+result = summary_app.invoke({
     "repo_url": "https://github.com/user/repo",
     "repo_path": repo_path,
     "api_base_url": "http://localhost:8000",  # Optional
@@ -236,7 +292,91 @@ result = audit_app.invoke({
 
 # Access findings
 print(result["final_report"])
+print(result.get("security_summary", ""))  # Summary mode only
 ```
+
+---
+
+## 🔒 Security & Safety
+
+### **Safety Guarantees**
+
+1. **No LLM-Generated Exploits:** LLMs only plan; deterministic modules execute
+2. **Rate Limiting:** Prevents abuse of target systems
+3. **Timeout Protection:** All attacks have strict time limits
+4. **Allowed Domains:** Configurable whitelist of permitted targets
+5. **Audit Trail:** Complete logging of all actions
+
+### **Ethical Usage**
+
+⚠️ **WARNING:** Only use Ghost_Audit on:
+- Your own applications
+- Systems you have explicit permission to test
+- Bug bounty programs that allow automated testing
+
+Unauthorized security testing is illegal. Users are responsible for compliance with all applicable laws and regulations.
+
+---
+
+## 📊 Output
+
+Ghost_Audit generates structured security reports including:
+
+- **Executive Summary:** High-level findings and risk assessment
+- **Vulnerability Details:** Each finding with evidence and severity
+- **Attack Chains:** Multi-step exploitation scenarios
+- **Remediation Guidance:** Specific fixes for identified issues
+- **API Map:** Complete endpoint inventory
+- **Risk Metrics:** Quantified security posture
+
+Reports are saved in `./reports/` directory in both JSON and Markdown formats.
+
+---
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+pytest
+
+# Run integration tests only
+pytest -m integration
+
+# Run with verbose output
+pytest -v -s
+
+# Run specific test file
+pytest backend/tests/test_audit_graph.py
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+## ⚠️ Disclaimer
+
+This tool is provided for educational and authorized security testing purposes only. The authors and contributors are not responsible for misuse or damage caused by this software. Always obtain proper authorization before testing any system you do not own.
+
+---
+
+## 🙏 Acknowledgments
+
+- Built with [LangGraph](https://github.com/langchain-ai/langgraph) and [LangChain](https://github.com/langchain-ai/langchain)
+- Powered by Gemini LLM infrastructure
+- Inspired by modern AI agent architectures and security research
+
+---
+
 
 ---
 

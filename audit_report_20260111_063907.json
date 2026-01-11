@@ -1,0 +1,223 @@
+{
+  "summary": {
+    "total_vulnerabilities": 17,
+    "dynamic_vulnerabilities": 0,
+    "static_vulnerabilities": 17,
+    "by_severity": {
+      "MEDIUM": 10,
+      "HIGH": 7
+    }
+  },
+  "dynamic_vulnerabilities": [],
+  "static_vulnerabilities": [
+    {
+      "type": "B104",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\backend\\app\\core\\config.py",
+      "line": 23,
+      "description": "Possible binding to all interfaces.",
+      "code_snippet": "22     APP_NAME: str = Field(default=\"GhostAudit\")\n23     API_HOST: str = Field(default=\"0.0.0.0\")\n24     API_PORT: int = Field(default=8000)\n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\run_audit.py",
+      "line": 68,
+      "description": "Dangerous function call: subprocess.run",
+      "code_snippet": "    import subprocess\n    try:\n        result = subprocess.run(\n            [\"gemini\", \"--version\"],\n            capture_output=True,",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\test_enhancements.py",
+      "line": 257,
+      "description": "Dangerous function call: subprocess.run",
+      "code_snippet": "        try:\n            import subprocess\n            result = subprocess.run(\n                command.split(),\n                capture_output=True,",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\test_gemini_cli_integration.py",
+      "line": 131,
+      "description": "Dangerous function call: subprocess.run",
+      "code_snippet": "    import subprocess\n    \n    result = subprocess.run(\n        [\"gemini\", \"--version\"],\n        capture_output=True,",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "CODE_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\test_gemini_cli_integration.py",
+      "line": 116,
+      "description": "Dangerous function call: compile",
+      "code_snippet": "        with open(cli_file, 'r', encoding='utf-8') as f:\n            code = f.read()\n            compile(code, str(cli_file), 'exec')\n        print(f\"\u2705 Enhanced CLI syntax is valid\")\n    else:",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\backend\\app\\agentic\\agents\\code_scanner\\sast_tools.py",
+      "line": 42,
+      "description": "Dangerous function call: subprocess.run",
+      "code_snippet": "        try:\n            # Run Bandit with JSON output\n            result = subprocess.run(\n                [\n                    \"bandit\",",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\backend\\app\\agentic\\agents\\code_scanner\\sast_tools.py",
+      "line": 153,
+      "description": "Dangerous function call: subprocess.run",
+      "code_snippet": "        \n        try:\n            result = subprocess.run(\n                [\"detect-secrets\", \"scan\", repo_path, \"--json\"],\n                capture_output=True,",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\backend\\app\\agentic\\agents\\code_scanner\\sast_tools.py",
+      "line": 101,
+      "description": "Dangerous function call: subprocess.run",
+      "code_snippet": "            \n            try:\n                result = subprocess.run(\n                    [\"safety\", \"check\", \"--file\", str(req_file), \"--json\"],\n                    capture_output=True,",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_INPUT_VALIDATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\run_audit.py",
+      "line": 0,
+      "description": "FastAPI parameters without validation",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_INPUT_VALIDATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\run_summary.py",
+      "line": 0,
+      "description": "FastAPI parameters without validation",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_AUTHENTICATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\test_enhancements.py",
+      "line": 0,
+      "description": "FastAPI endpoints without authentication dependencies",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_INPUT_VALIDATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\test_enhancements.py",
+      "line": 0,
+      "description": "FastAPI parameters without validation",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_AUTHENTICATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\test_full_graph.py",
+      "line": 0,
+      "description": "FastAPI endpoints without authentication dependencies",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_INPUT_VALIDATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\test_gemini_cli_integration.py",
+      "line": 0,
+      "description": "FastAPI parameters without validation",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_INPUT_VALIDATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\backend\\app\\services\\openapi.py",
+      "line": 0,
+      "description": "FastAPI parameters without validation",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_INPUT_VALIDATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\backend\\app\\agentic\\agents\\code_scanner\\extractors.py",
+      "line": 0,
+      "description": "FastAPI parameters without validation",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "CORS_MISCONFIGURATION",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_z0szb6_n\\backend\\app\\agentic\\agents\\code_scanner\\sast_tools.py",
+      "line": 0,
+      "description": "CORS allows all origins (*)",
+      "code_snippet": "",
+      "cwe_id": "CWE-942",
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    }
+  ],
+  "sast_tools_used": [
+    "bandit",
+    "ast_analyzer",
+    "fastapi_analyzer"
+  ]
+}
