@@ -65,3 +65,8 @@ class SecurityAuditState(TypedDict, total=False):
     # ===============================
     vulnerability_fixes: List[Dict[str, Any]]
     static_vulnerabilities: List[Dict[str, Any]]
+    
+    # ===============================
+    # SUMMARY GENERATION (REPORT ONLY)
+    # ===============================
+    security_summary: str

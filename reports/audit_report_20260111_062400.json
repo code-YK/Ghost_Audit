@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "total_vulnerabilities": 3,
+    "dynamic_vulnerabilities": 0,
+    "static_vulnerabilities": 3,
+    "by_severity": {
+      "MEDIUM": 3
+    }
+  },
+  "dynamic_vulnerabilities": [],
+  "static_vulnerabilities": [
+    {
+      "type": "B104",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_0zq5gxhz\\backend\\app\\core\\config.py",
+      "line": 23,
+      "description": "Possible binding to all interfaces.",
+      "code_snippet": "22     APP_NAME: str = Field(default=\"GhostAudit\")\n23     API_HOST: str = Field(default=\"0.0.0.0\")\n24     API_PORT: int = Field(default=8000)\n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_INPUT_VALIDATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_0zq5gxhz\\backend\\app\\services\\openapi.py",
+      "line": 0,
+      "description": "FastAPI parameters without validation",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_INPUT_VALIDATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit_0zq5gxhz\\backend\\app\\agentic\\agents\\code_scanner\\extractors.py",
+      "line": 0,
+      "description": "FastAPI parameters without validation",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    }
+  ],
+  "sast_tools_used": [
+    "bandit",
+    "fastapi_analyzer"
+  ]
+}

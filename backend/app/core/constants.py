@@ -8,6 +8,7 @@ ATTACK_EXECUTOR_AGENT = "attack_executor"
 VALIDATOR_AGENT = "validator"
 REPORTER_AGENT = "reporter"
 CODE_FIXER_AGENT = "code_fixer"
+SUMMARY_GENERATOR_AGENT = "summary_generator"
 
 # ===============================
 # ATTACK TYPES (Deterministic)

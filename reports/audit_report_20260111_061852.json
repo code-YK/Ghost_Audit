@@ -1,0 +1,28 @@
+{
+  "summary": {
+    "total_vulnerabilities": 1,
+    "dynamic_vulnerabilities": 0,
+    "static_vulnerabilities": 1,
+    "by_severity": {
+      "MEDIUM": 1
+    }
+  },
+  "dynamic_vulnerabilities": [],
+  "static_vulnerabilities": [
+    {
+      "type": "B113",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__gpy8hdy\\app.py",
+      "line": 131,
+      "description": "Call to requests without timeout",
+      "code_snippet": "130     try:\n131         r = requests.get(url)\n132         if r.status_code != 200: return None\n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    }
+  ],
+  "sast_tools_used": [
+    "bandit"
+  ]
+}
