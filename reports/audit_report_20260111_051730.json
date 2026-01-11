@@ -1,0 +1,41 @@
+{
+  "summary": {
+    "total_vulnerabilities": 2,
+    "dynamic_vulnerabilities": 0,
+    "static_vulnerabilities": 2,
+    "by_severity": {
+      "HIGH": 1,
+      "MEDIUM": 1
+    }
+  },
+  "dynamic_vulnerabilities": [],
+  "static_vulnerabilities": [
+    {
+      "type": "B201",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__n1u_rdx\\server\\app.py",
+      "line": 53,
+      "description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+      "code_snippet": "52     app = create_app()\n53     app.run(debug=True, port=5000, host='0.0.0.0')\n54 \n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "B104",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__n1u_rdx\\server\\app.py",
+      "line": 53,
+      "description": "Possible binding to all interfaces.",
+      "code_snippet": "52     app = create_app()\n53     app.run(debug=True, port=5000, host='0.0.0.0')\n54 \n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    }
+  ],
+  "sast_tools_used": [
+    "bandit"
+  ]
+}

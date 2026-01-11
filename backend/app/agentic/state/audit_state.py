@@ -26,6 +26,7 @@ class SecurityAuditState(TypedDict, total=False):
     extracted_endpoints: List[Dict[str, Any]]
     detected_auth_mechanisms: List[str]
     missing_security_controls: List[str]
+    sast_findings: List[Dict[str, Any]]  # NEW: SAST tool findings
 
     # ===============================
     # API CONTEXT & FLOWS
@@ -58,3 +59,9 @@ class SecurityAuditState(TypedDict, total=False):
     # ===============================
     final_report: Dict[str, Any]
     severity_summary: Dict[str, int]
+
+    # ===============================
+    # CODE FIXING (GEMINI CLI)
+    # ===============================
+    vulnerability_fixes: List[Dict[str, Any]]
+    static_vulnerabilities: List[Dict[str, Any]]

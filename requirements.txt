@@ -7,9 +7,8 @@ python-dotenv
 langchain
 langgraph
 langchain-core
-langchain-groq
+langchain-google-genai
 langsmith
-groq
 
 GitPython
 requests
@@ -24,3 +23,11 @@ pytest-asyncio
 
 rich
 loguru
+
+# Security Analysis Tools
+bandit
+safety
+detect-secrets
+semgrep
+pyjwt
+sqlparse

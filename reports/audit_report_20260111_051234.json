@@ -1,0 +1,11 @@
+{
+  "summary": {
+    "total_vulnerabilities": 0,
+    "dynamic_vulnerabilities": 0,
+    "static_vulnerabilities": 0,
+    "by_severity": {}
+  },
+  "dynamic_vulnerabilities": [],
+  "static_vulnerabilities": [],
+  "sast_tools_used": []
+}

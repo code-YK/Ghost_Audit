@@ -52,6 +52,7 @@ def logic_reasoner_agent(state: SecurityAuditState) -> Dict[str, Any]:
         api_map=state.get("api_map", {}),
         missing_controls=state.get("missing_security_controls", []),
         sensitive_ops=state.get("sensitive_operations", []),
+        sast_findings=state.get("sast_findings", []),  # NEW: Pass SAST findings
     )
 
     chain = prompt | llm | parser

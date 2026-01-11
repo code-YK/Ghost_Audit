@@ -1,0 +1,163 @@
+{
+  "summary": {
+    "total_vulnerabilities": 12,
+    "dynamic_vulnerabilities": 0,
+    "static_vulnerabilities": 12,
+    "by_severity": {
+      "MEDIUM": 7,
+      "HIGH": 5
+    }
+  },
+  "dynamic_vulnerabilities": [],
+  "static_vulnerabilities": [
+    {
+      "type": "B113",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\backend\\roadmap_generator.py",
+      "line": 61,
+      "description": "Call to requests without timeout",
+      "code_snippet": "60     }\n61     response = requests.post(url, json=payload, headers={\"Content-Type\": \"application/json\"})\n62     if not response.ok:\n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "B113",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\backend\\test_apis.py",
+      "line": 16,
+      "description": "Call to requests without timeout",
+      "code_snippet": "15     try:\n16         response = requests.get(f\"{BACKEND_URL}/health\")\n17         data = response.json()\n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "B113",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\backend\\test_apis.py",
+      "line": 32,
+      "description": "Call to requests without timeout",
+      "code_snippet": "31         }\n32         response = requests.post(f\"{BACKEND_URL}/chat\", json=payload)\n33         data = response.json()\n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "B113",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\backend\\test_notebot.py",
+      "line": 38,
+      "description": "Call to requests without timeout",
+      "code_snippet": "37         files = {'file': ('test.png', test_image, 'image/png')}\n38         response = requests.post('http://localhost:8001/ocr/extract', files=files)\n39         \n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "B113",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\backend\\test_notebot.py",
+      "line": 63,
+      "description": "Call to requests without timeout",
+      "code_snippet": "62         }\n63         response = requests.post('http://localhost:8001/chat', json=payload)\n64         \n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "B113",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\test_ocr.py",
+      "line": 38,
+      "description": "Call to requests without timeout",
+      "code_snippet": "37         print(\"Testing OCR endpoint...\")\n38         response = requests.post('http://localhost:8001/ocr/extract', files=files)\n39         \n",
+      "cwe_id": null,
+      "tool": "bandit",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\app.py",
+      "line": 54,
+      "description": "Dangerous function call: subprocess.Popen",
+      "code_snippet": "\n# Start backend\nbackend_proc = subprocess.Popen(BACKEND_CMD)\n\n# Wait for backend to become healthy",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\app.py",
+      "line": 45,
+      "description": "Dangerous function call: subprocess.run",
+      "code_snippet": "if os.path.exists(setup_script):\n    print(\"Running backend/setup_backend.bat to install backend dependencies...\")\n    setup_result = subprocess.run([\"cmd\", \"/c\", setup_script], cwd=PROJECT_ROOT)\n    if setup_result.returncode != 0:\n        print(\"Error: setup_backend.bat failed. Please check the script output above.\")",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\app.py",
+      "line": 109,
+      "description": "Dangerous function call: subprocess.Popen",
+      "code_snippet": "# Start frontend (in detected frontend directory)\ntry:\n    frontend_proc = subprocess.Popen(FRONTEND_CMD, cwd=FRONTEND_DIR)\nexcept FileNotFoundError as e:\n    print(f\"Error starting frontend: {e}\\nCheck if npm is installed and package.json exists in {FRONTEND_DIR}.\")",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\app.py",
+      "line": 82,
+      "description": "Dangerous function call: subprocess.run",
+      "code_snippet": "            sys.exit(1)\n        print(\"Installing backend requirements with pip...\")\n        pip_result = subprocess.run([sys.executable, \"-m\", \"pip\", \"install\", \"-r\", req_path], cwd=PROJECT_ROOT)\n        if pip_result.returncode != 0:\n            print(\"Error: pip install failed. Please check requirements.txt and your Python environment.\")",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\app.py",
+      "line": 87,
+      "description": "Dangerous function call: subprocess.Popen",
+      "code_snippet": "            sys.exit(1)\n        # Try to start backend again\n        backend_proc = subprocess.Popen(BACKEND_CMD)\n        for i in range(20):\n            try:",
+      "cwe_id": null,
+      "tool": "ast_analyzer",
+      "category": "STATIC_ANALYSIS"
+    },
+    {
+      "type": "MISSING_AUTHENTICATION",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "file": "C:\\Users\\Dell\\AppData\\Local\\Temp\\ghostaudit__fz5chsw\\backend\\main.py",
+      "line": 0,
+      "description": "FastAPI endpoints without authentication dependencies",
+      "code_snippet": "",
+      "cwe_id": null,
+      "tool": "fastapi_analyzer",
+      "category": "STATIC_ANALYSIS"
+    }
+  ],
+  "sast_tools_used": [
+    "fastapi_analyzer",
+    "ast_analyzer",
+    "bandit"
+  ]
+}

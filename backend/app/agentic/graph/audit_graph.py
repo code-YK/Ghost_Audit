@@ -7,6 +7,7 @@ from app.agentic.agents.logic_reasoner.agent import logic_reasoner_agent
 from app.agentic.agents.attack_executor.agent import attack_executor_agent
 from app.agentic.agents.validator.agent import validator_agent
 from app.agentic.agents.reporter.agent import reporter_agent
+from app.agentic.agents.code_fixer.agent import code_fixer_agent
 from app.agentic.graph.routing import route_after_logic_reasoner
 
 from app.core.constants import (
@@ -16,6 +17,7 @@ from app.core.constants import (
     ATTACK_EXECUTOR_AGENT,
     VALIDATOR_AGENT,
     REPORTER_AGENT,
+    CODE_FIXER_AGENT,
 )
 
 
@@ -35,6 +37,7 @@ def build_audit_graph():
     graph.add_node(ATTACK_EXECUTOR_AGENT, attack_executor_agent)
     graph.add_node(VALIDATOR_AGENT, validator_agent)
     graph.add_node(REPORTER_AGENT, reporter_agent)
+    graph.add_node(CODE_FIXER_AGENT, code_fixer_agent)
 
     # ===============================
     # DEFINE EDGES (LINEAR FLOW)
@@ -53,8 +56,9 @@ def build_audit_graph():
     )
     graph.add_edge(ATTACK_EXECUTOR_AGENT, VALIDATOR_AGENT)
     graph.add_edge(VALIDATOR_AGENT, REPORTER_AGENT)
+    graph.add_edge(REPORTER_AGENT, CODE_FIXER_AGENT)
 
-    graph.add_edge(REPORTER_AGENT, END)
+    graph.add_edge(CODE_FIXER_AGENT, END)
 
     return graph.compile()
 

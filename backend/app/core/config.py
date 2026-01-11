@@ -24,9 +24,19 @@ class Settings(BaseSettings):
     API_PORT: int = Field(default=8000)
 
     # ===============================
-    # GROQ LLM (Planner Only)
+    # LLM Configuration (Planner Only)
     # ===============================
-    GROQ_API_KEY: SecretStr
+    # Choose LLM provider: "gemini" or "groq"
+    LLM_PROVIDER: str = Field(default="gemini")
+    
+    # Google Gemini Configuration
+    GOOGLE_API_KEY: SecretStr | None = None
+    GEMINI_MODEL: str = Field(default="gemini-2.0-flash-exp")
+    GEMINI_TEMPERATURE: float = Field(default=0.2, ge=0.0, le=2.0)
+    GEMINI_MAX_TOKENS: int = Field(default=8192, gt=0)
+    
+    # Groq Configuration (fallback/alternative)
+    GROQ_API_KEY: SecretStr | None = None
     GROQ_MODEL: str = Field(default="llama-3.1-70b-versatile")
     GROQ_TEMPERATURE: float = Field(default=0.2, ge=0.0, le=1.0)
     GROQ_MAX_TOKENS: int = Field(default=2000, gt=0)
@@ -36,7 +46,7 @@ class Settings(BaseSettings):
     # ===============================
     LANGCHAIN_TRACING_V2: bool = Field(default=True)
     LANGCHAIN_PROJECT: str = Field(default="ghost-audit")
-    LANGCHAIN_API_KEY: SecretStr
+    LANGCHAIN_API_KEY: SecretStr | None = None
     LANGCHAIN_ENDPOINT: str = Field(
         default="https://api.smith.langchain.com"
     )
@@ -67,7 +77,7 @@ class Settings(BaseSettings):
     # ===============================
     # SECURITY
     # ===============================
-    INTERNAL_API_KEY: SecretStr
+    INTERNAL_API_KEY: SecretStr | None = Field(default=None)
     ALLOWED_TARGET_DOMAINS: List[str] = Field(
         default_factory=lambda: ["localhost", "127.0.0.1"]
     )
